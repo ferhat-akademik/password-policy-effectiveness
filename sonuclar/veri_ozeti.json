@@ -1,0 +1,27 @@
+{
+  "rockyou_toplam": 14344384,
+  "blocklist_n": 10000,
+  "yaygin_esik_n": 1000000,
+  "politika_ornek_n": 500000,
+  "ml_toplam": 99999,
+  "ml_sinif_dagilimi": {
+    "zayif": 19695,
+    "orta": 38618,
+    "guclu": 41686
+  },
+  "ml_kaynak_dagilimi": {
+    "rockyou": 49999,
+    "guclu": 25000,
+    "orta": 25000
+  },
+  "ml_zxcvbn_skor_dagilimi": {
+    "0": 101,
+    "1": 19594,
+    "2": 38618,
+    "3": 13343,
+    "4": 28343
+  },
+  "politika_ornek_uzunluk_ort": 8.753096,
+  "politika_ornek_uzunluk_medyan": 8.0,
+  "seed": 42
+}

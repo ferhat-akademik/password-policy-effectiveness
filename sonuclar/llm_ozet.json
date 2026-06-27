@@ -1,0 +1,9 @@
+{
+  "aktif_model": "gemini-flash-latest",
+  "ornek_n": 450,
+  "sinif_basina": 150,
+  "abstain_orani": 0.0,
+  "ml_dogruluk": 0.9111,
+  "gemini_dogruluk": 0.66,
+  "gemini_ml_uyum": 0.6289
+}

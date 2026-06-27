@@ -1,0 +1,13 @@
+{
+  "ornek_n": 500000,
+  "yaygin_esik_n": 1000000,
+  "genel_yaygin_orani": 0.0692,
+  "ortalama_uzunluk": 8.7531,
+  "medyan_uzunluk": 8,
+  "uzunluk_8_alti_orani": 0.33,
+  "uzunluk_12_ustu_orani": 0.1094,
+  "sadece_rakam_orani": 0.1632,
+  "tek_sinif_orani": 0.4395,
+  "ortalama_ideal_entropi": 42.4873,
+  "medyan_ideal_entropi": 41.3594
+}

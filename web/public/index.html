@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parola Politikası Analiz Aracı</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --mavi:#2c7fb8; --mor:#7c3aed;
+    --zayif:#ef4444; --orta:#f59e0b; --guclu:#22c55e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 56px}
+  header{text-align:center;margin-bottom:22px}
+  header h1{font-size:24px;margin:0 0 6px}
+  header p{margin:2px 0;color:var(--muted);font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .girdi{display:flex;gap:10px;margin-top:6px}
+  .girdi input{flex:1;font-size:16px;padding:12px 14px;border:1px solid var(--line);
+    border-radius:10px;outline:none}
+  .girdi input:focus{border-color:var(--mavi)}
+  .girdi button{font-size:15px;font-weight:600;padding:12px 20px;border:0;border-radius:10px;
+    background:var(--mavi);color:#fff;cursor:pointer}
+  .girdi button:hover{filter:brightness(1.07)}
+  .ornekler{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ornekler span{color:var(--muted);font-size:13px}
+  .chip{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;
+    background:#fff;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .chip:hover{border-color:var(--mavi);color:var(--mavi)}
+  #sonuc{margin-top:22px;display:none}
+  .uyum{text-align:center;font-weight:600;margin:0 0 14px;font-size:15px}
+  .kartlar{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .kart{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+  .kart h3{margin:0 0 4px;font-size:15px}
+  .kart .alt{color:var(--muted);font-size:12px;margin:0 0 14px}
+  .rozet{display:inline-block;font-size:20px;font-weight:700;color:#fff;
+    padding:8px 18px;border-radius:10px}
+  .bar{height:8px;border-radius:5px;background:var(--line);margin-top:14px;overflow:hidden}
+  .bar>i{display:block;height:100%}
+  .metrikler{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+  .metrik{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .metrik b{display:block;font-size:17px}
+  .metrik span{font-size:11px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:var(--guclu);font-weight:700}.no{color:var(--zayif);font-weight:700}
+  .uyari{margin-top:16px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;
+    border-radius:10px;padding:12px 14px;font-size:14px}
+  .oneri{margin-top:16px}
+  .oneri ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+  .yukleniyor{text-align:center;color:var(--muted);margin-top:18px;display:none}
+  @media(max-width:640px){.kartlar{grid-template-columns:1fr}.metrikler{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🔐 Parola Politikası Analiz Aracı</h1>
+    <p>Makine öğrenmesi tabanlı parola gücü değerlendirmesi ve büyük dil modeli (Gemini) karşılaştırması</p>
+    <p>Ferhat KÜTEN · Ahmet Nusret ÖZALP — Kastamonu Üniversitesi, Bilgisayar Mühendisliği</p>
+  </header>
+
+  <div class="panel">
+    <label for="pw" style="font-weight:600">Parola girin</label>
+    <div class="girdi">
+      <input id="pw" type="text" placeholder="örn. Tr0ub4dor&3" autocomplete="off" />
+      <button id="btn">Analiz Et</button>
+    </div>
+    <div class="ornekler">
+      <span>Örnek senaryolar:</span>
+      <button class="chip" data-pw="123456">123456</button>
+      <button class="chip" data-pw="Yaz2021!">Yaz2021!</button>
+      <button class="chip" data-pw="correcthorsebatterystaple">correcthorsebatterystaple</button>
+      <button class="chip" data-pw="Xk9#mL2$pQvR7!">Xk9#mL2$pQvR7!</button>
+    </div>
+
+    <div class="yukleniyor" id="yuk">Analiz ediliyor…</div>
+
+    <div id="sonuc">
+      <p class="uyum" id="uyum"></p>
+      <div class="kartlar">
+        <div class="kart">
+          <h3>🧠 Bizim Modelimiz (ML)</h3>
+          <p class="alt">Karakter n-gram TF-IDF + Lojistik Regresyon · zxcvbn ile eğitildi</p>
+          <span class="rozet" id="ml_rozet">—</span>
+          <div class="bar"><i id="ml_bar"></i></div>
+          <p class="alt" id="ml_olasilik" style="margin-top:8px"></p>
+        </div>
+        <div class="kart">
+          <h3>✨ Gemini (Büyük Dil Modeli)</h3>
+          <p class="alt">gemini-flash-latest · sıfır-atış (zero-shot)</p>
+          <span class="rozet" id="llm_rozet">—</span>
+          <p class="alt" id="llm_ham" style="margin-top:14px"></p>
+        </div>
+      </div>
+
+      <div class="metrikler">
+        <div class="metrik"><b id="m_uz">—</b><span>Uzunluk</span></div>
+        <div class="metrik"><b id="m_sh">—</b><span>Shannon entropi</span></div>
+        <div class="metrik"><b id="m_id">—</b><span>İdeal entropi</span></div>
+        <div class="metrik"><b id="m_zx">—</b><span>zxcvbn skoru</span></div>
+        <div class="metrik"><b id="m_kir">—</b><span>Tahmini kırılma (bcrypt)</span></div>
+      </div>
+      <p class="alt" id="kir_not" style="margin:10px 2px 0;font-size:12px;color:var(--muted)"></p>
+
+      <table>
+        <thead><tr><th>Politika</th><th>Tanım</th><th style="text-align:center">Sonuç</th></tr></thead>
+        <tbody id="pol"></tbody>
+      </table>
+
+      <div class="uyari" id="uyari" style="display:none"></div>
+      <div class="oneri" id="oneri" style="display:none"><b>Öneriler</b><ul id="oneri_list"></ul></div>
+    </div>
+  </div>
+
+  <footer>
+    Araştırma ve eğitim amaçlı demo. Girilen parola yalnızca anlık analiz için kullanılır, saklanmaz.<br>
+    Veri: RockYou külliyatı · Etiket referansı: zxcvbn · Politikalar: NIST SP 800-63B ve geleneksel kurallar.
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

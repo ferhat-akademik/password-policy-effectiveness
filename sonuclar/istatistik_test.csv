@@ -1,0 +1,4 @@
+karsilastirma,5x2cv_t,5x2cv_p,mcnemar_chi2,mcnemar_p,mcnemar_b,mcnemar_c,anlamli_mi_0.05
+GBM vs RF,1.2551,0.2649,11.8869,0.0006,229,160,EVET
+GBM vs LR-oz,7.0457,0.0009,124.685,0.0,1373,846,EVET
+GBM vs LR-tfidf,14.0155,0.0,88.352,0.0,1653,1154,EVET

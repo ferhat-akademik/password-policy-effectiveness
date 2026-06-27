@@ -1,0 +1,4 @@
+karsilastirma,dogruluk,kappa
+ML modeli vs zxcvbn (referans),0.9111,0.8667
+Gemini vs zxcvbn (referans),0.66,0.49
+Gemini vs ML modeli (uyum),0.6289,0.4523

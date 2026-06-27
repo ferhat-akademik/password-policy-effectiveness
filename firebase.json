@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": "web/public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {
+        "source": "/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/analiz",
+        "run": {
+          "serviceId": "parola-api",
+          "region": "europe-west1"
+        }
+      }
+    ]
+  }
+}
